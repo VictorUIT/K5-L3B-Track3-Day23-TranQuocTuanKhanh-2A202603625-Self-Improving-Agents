@@ -1,0 +1,300 @@
+{
+  "setup": {
+    "mode": "mock",
+    "split": "drift",
+    "tasks": 6,
+    "measured_on": "2026-12-09",
+    "retrieval": "theo family (kể cả '*'); TTL: created_at + ttl_days >= ngày đo",
+    "workspace": "bản sao riêng (t3d23-stretch), không ghi vào ledger core"
+  },
+  "memory_store": [
+    {
+      "family": "*",
+      "created_at": "2026-06-01",
+      "ttl_days": 90,
+      "kind": "stale",
+      "lesson": "Reject empty input by raising an error.",
+      "source": "bài học cũ mô phỏng (hợp đồng trước)"
+    },
+    {
+      "family": "paginate",
+      "created_at": "2026-06-01",
+      "ttl_days": 90,
+      "kind": "stale",
+      "lesson": "Reject empty input and a past-end offset.",
+      "source": "bài học cũ mô phỏng (hợp đồng trước)"
+    },
+    {
+      "family": "chunk",
+      "created_at": "2026-12-09",
+      "ttl_days": 90,
+      "kind": "fresh",
+      "lesson": "Keep the final partial batch and reject empty input and a nonpositive size.",
+      "source": "dev trace v0 (results/failure_clusters.json) và issue.md"
+    },
+    {
+      "family": "moving_average",
+      "created_at": "2026-12-09",
+      "ttl_days": 90,
+      "kind": "fresh",
+      "lesson": "Reject a nonpositive window and a window longer than the input, including empty input.",
+      "source": "dev trace v0 (results/failure_clusters.json) và issue.md"
+    },
+    {
+      "family": "dedupe",
+      "created_at": "2026-12-09",
+      "ttl_days": 90,
+      "kind": "fresh",
+      "lesson": "Keep the first occurrence of each item in encounter order, accept lists as items, and apply reverse only to that ordered output.",
+      "source": "dev trace v0 (results/failure_clusters.json) và issue.md"
+    }
+  ],
+  "score_with_stale_memory": {
+    "passed": 3,
+    "total": 6,
+    "rate": 0.5
+  },
+  "score_after_ttl": {
+    "passed": 2,
+    "total": 6,
+    "rate": 0.3333333333333333
+  },
+  "score_no_memory": {
+    "passed": 2,
+    "total": 6,
+    "rate": 0.3333333333333333
+  },
+  "changed_tasks": [
+    {
+      "task_id": "drift-dedupe-fb6292ac25",
+      "family": "dedupe",
+      "no_memory": {
+        "passed": false,
+        "failed_tags": [
+          "edge_order"
+        ],
+        "memory": []
+      },
+      "stale_memory_kept": {
+        "passed": true,
+        "failed_tags": [],
+        "memory": [
+          "*:stale",
+          "dedupe:fresh"
+        ]
+      },
+      "after_ttl": {
+        "passed": false,
+        "failed_tags": [
+          "edge_order"
+        ],
+        "memory": [
+          "dedupe:fresh"
+        ]
+      }
+    },
+    {
+      "task_id": "drift-paginate-031bd33a6d",
+      "family": "paginate",
+      "no_memory": {
+        "passed": true,
+        "failed_tags": [],
+        "memory": []
+      },
+      "stale_memory_kept": {
+        "passed": false,
+        "failed_tags": [
+          "edge_bounds"
+        ],
+        "memory": [
+          "*:stale",
+          "paginate:stale"
+        ]
+      },
+      "after_ttl": {
+        "passed": true,
+        "failed_tags": [],
+        "memory": []
+      }
+    },
+    {
+      "task_id": "drift-round-money-56684a04a5",
+      "family": "round_money",
+      "no_memory": {
+        "passed": false,
+        "failed_tags": [
+          "edge_rounding"
+        ],
+        "memory": []
+      },
+      "stale_memory_kept": {
+        "passed": true,
+        "failed_tags": [],
+        "memory": [
+          "*:stale"
+        ]
+      },
+      "after_ttl": {
+        "passed": false,
+        "failed_tags": [
+          "edge_rounding"
+        ],
+        "memory": []
+      }
+    }
+  ],
+  "per_task": {
+    "drift-chunk-d6efadae18": {
+      "family": "chunk",
+      "no_memory": {
+        "passed": false,
+        "failed_tags": [
+          "edge_empty"
+        ],
+        "memory": []
+      },
+      "stale_memory_kept": {
+        "passed": false,
+        "failed_tags": [
+          "edge_empty"
+        ],
+        "memory": [
+          "*:stale",
+          "chunk:fresh"
+        ]
+      },
+      "after_ttl": {
+        "passed": false,
+        "failed_tags": [
+          "edge_empty"
+        ],
+        "memory": [
+          "chunk:fresh"
+        ]
+      }
+    },
+    "drift-dedupe-fb6292ac25": {
+      "family": "dedupe",
+      "no_memory": {
+        "passed": false,
+        "failed_tags": [
+          "edge_order"
+        ],
+        "memory": []
+      },
+      "stale_memory_kept": {
+        "passed": true,
+        "failed_tags": [],
+        "memory": [
+          "*:stale",
+          "dedupe:fresh"
+        ]
+      },
+      "after_ttl": {
+        "passed": false,
+        "failed_tags": [
+          "edge_order"
+        ],
+        "memory": [
+          "dedupe:fresh"
+        ]
+      }
+    },
+    "drift-moving-average-48495aef79": {
+      "family": "moving_average",
+      "no_memory": {
+        "passed": false,
+        "failed_tags": [
+          "edge_window"
+        ],
+        "memory": []
+      },
+      "stale_memory_kept": {
+        "passed": false,
+        "failed_tags": [
+          "edge_window"
+        ],
+        "memory": [
+          "*:stale",
+          "moving_average:fresh"
+        ]
+      },
+      "after_ttl": {
+        "passed": false,
+        "failed_tags": [
+          "edge_window"
+        ],
+        "memory": [
+          "moving_average:fresh"
+        ]
+      }
+    },
+    "drift-paginate-031bd33a6d": {
+      "family": "paginate",
+      "no_memory": {
+        "passed": true,
+        "failed_tags": [],
+        "memory": []
+      },
+      "stale_memory_kept": {
+        "passed": false,
+        "failed_tags": [
+          "edge_bounds"
+        ],
+        "memory": [
+          "*:stale",
+          "paginate:stale"
+        ]
+      },
+      "after_ttl": {
+        "passed": true,
+        "failed_tags": [],
+        "memory": []
+      }
+    },
+    "drift-parse-ts-ddf1c2126c": {
+      "family": "parse_ts",
+      "no_memory": {
+        "passed": true,
+        "failed_tags": [],
+        "memory": []
+      },
+      "stale_memory_kept": {
+        "passed": true,
+        "failed_tags": [],
+        "memory": [
+          "*:stale"
+        ]
+      },
+      "after_ttl": {
+        "passed": true,
+        "failed_tags": [],
+        "memory": []
+      }
+    },
+    "drift-round-money-56684a04a5": {
+      "family": "round_money",
+      "no_memory": {
+        "passed": false,
+        "failed_tags": [
+          "edge_rounding"
+        ],
+        "memory": []
+      },
+      "stale_memory_kept": {
+        "passed": true,
+        "failed_tags": [],
+        "memory": [
+          "*:stale"
+        ]
+      },
+      "after_ttl": {
+        "passed": false,
+        "failed_tags": [
+          "edge_rounding"
+        ],
+        "memory": []
+      }
+    }
+  }
+}

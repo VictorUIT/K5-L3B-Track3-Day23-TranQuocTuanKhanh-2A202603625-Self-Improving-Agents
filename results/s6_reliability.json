@@ -1,0 +1,122 @@
+{
+  "conditions": {
+    "v0": [
+      {
+        "run": 1,
+        "workspace": "bản sao mới từ repo core, cache trống, ledger trống",
+        "mode": "mock",
+        "model": "qwen/qwen3-coder-30b-a3b-instruct",
+        "run_id": "stretch-val-1cda01f2f974483692b5914a381058fa",
+        "seed": 2311,
+        "llm_calls": 40,
+        "passed": 20,
+        "total": 40
+      },
+      {
+        "run": 2,
+        "workspace": "bản sao mới từ repo core, cache trống, ledger trống",
+        "mode": "mock",
+        "model": "qwen/qwen3-coder-30b-a3b-instruct",
+        "run_id": "stretch-val-65c18795ca4144f4b049540efb710eae",
+        "seed": 2311,
+        "llm_calls": 40,
+        "passed": 20,
+        "total": 40
+      },
+      {
+        "run": 3,
+        "workspace": "bản sao mới từ repo core, cache trống, ledger trống",
+        "mode": "mock",
+        "model": "qwen/qwen3-coder-30b-a3b-instruct",
+        "run_id": "stretch-val-fb4704b7d29842b491b32d0727de5f50",
+        "seed": 2311,
+        "llm_calls": 40,
+        "passed": 20,
+        "total": 40
+      }
+    ],
+    "v1": [
+      {
+        "run": 1,
+        "workspace": "bản sao mới từ repo core, cache trống, ledger trống",
+        "mode": "mock",
+        "model": "qwen/qwen3-coder-30b-a3b-instruct",
+        "run_id": "stretch-val-bd1a9c3c6f4c40cab2376af082486c0c",
+        "seed": 2311,
+        "llm_calls": 40,
+        "passed": 28,
+        "total": 40
+      },
+      {
+        "run": 2,
+        "workspace": "bản sao mới từ repo core, cache trống, ledger trống",
+        "mode": "mock",
+        "model": "qwen/qwen3-coder-30b-a3b-instruct",
+        "run_id": "stretch-val-474731ffe7eb42fbbea38350cf08064d",
+        "seed": 2311,
+        "llm_calls": 40,
+        "passed": 28,
+        "total": 40
+      },
+      {
+        "run": 3,
+        "workspace": "bản sao mới từ repo core, cache trống, ledger trống",
+        "mode": "mock",
+        "model": "qwen/qwen3-coder-30b-a3b-instruct",
+        "run_id": "stretch-val-647abd953ced4854a22fb0713b92ec2d",
+        "seed": 2311,
+        "llm_calls": 40,
+        "passed": 28,
+        "total": 40
+      }
+    ]
+  },
+  "reliability": {
+    "v0": {
+      "pass_at_k": 0.5,
+      "pass_all_k": 0.5,
+      "unstable_tasks": []
+    },
+    "v1": {
+      "pass_at_k": 0.7,
+      "pass_all_k": 0.7,
+      "unstable_tasks": []
+    }
+  },
+  "pass_at_3": {
+    "v0": 0.5,
+    "v1": 0.7
+  },
+  "pass_all_3": {
+    "v0": 0.5,
+    "v1": 0.7
+  },
+  "drift_alerts": [
+    {
+      "week": 1,
+      "rate": 0.94,
+      "alert": false
+    },
+    {
+      "week": 2,
+      "rate": 0.91,
+      "alert": false
+    },
+    {
+      "week": 3,
+      "rate": 0.84,
+      "alert": true
+    },
+    {
+      "week": 4,
+      "rate": 0.79,
+      "alert": true
+    }
+  ],
+  "alert_weeks": [
+    3,
+    4
+  ],
+  "drift_threshold": 0.85,
+  "note": "Mode mock tất định nên pass@3 = pass^3 và không có tác vụ dao động; muốn thấy chênh lệch phải chạy live, mỗi lượt một workspace mới."
+}

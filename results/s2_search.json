@@ -1,0 +1,188 @@
+{
+  "conditions": {
+    "mode": "mock",
+    "workspace": "bản sao riêng (t3d23-stretch), không đụng bằng chứng core",
+    "val_tasks": 40,
+    "val_b_tasks": 20,
+    "each_candidate": "propose → guard/lock → val theo cặp → gate"
+  },
+  "selection_rule": "Chọn ứng viên có số bài v1 đạt trên val cao nhất; hòa thì c nhỏ hơn, rồi Δtoken nhỏ hơn.",
+  "val_scores": [
+    {
+      "name": "s2_1",
+      "label": "trio",
+      "val_pass": 28,
+      "val_rate": 0.7,
+      "b": 13,
+      "c": 5,
+      "c_protected": 1,
+      "token_increase_pct": 20.41,
+      "gate": "REJECT"
+    },
+    {
+      "name": "s2_2",
+      "label": "chunk_only",
+      "val_pass": 28,
+      "val_rate": 0.7,
+      "b": 10,
+      "c": 2,
+      "c_protected": 1,
+      "token_increase_pct": 6.31,
+      "gate": "REJECT"
+    },
+    {
+      "name": "s2_3",
+      "label": "dedupe_only",
+      "val_pass": 26,
+      "val_rate": 0.65,
+      "b": 10,
+      "c": 4,
+      "c_protected": 1,
+      "token_increase_pct": 8.38,
+      "gate": "REJECT"
+    },
+    {
+      "name": "s2_4",
+      "label": "scoped_pair",
+      "val_pass": 31,
+      "val_rate": 0.775,
+      "b": 14,
+      "c": 3,
+      "c_protected": 2,
+      "token_increase_pct": 16.43,
+      "gate": "REJECT"
+    },
+    {
+      "name": "s2_5",
+      "label": "moving_average_only",
+      "val_pass": 19,
+      "val_rate": 0.475,
+      "b": 4,
+      "c": 5,
+      "c_protected": 3,
+      "token_increase_pct": 5.92,
+      "gate": "REJECT"
+    }
+  ],
+  "selected": "s2_4",
+  "selected_val_rate": 0.775,
+  "selected_val_b_rate": 0.75,
+  "v0_val_rate": 0.5,
+  "v0_val_b_rate": 0.35,
+  "optimism_pp": 2.5,
+  "all_val_b": {
+    "s2_1": 0.75,
+    "s2_2": 0.55,
+    "s2_3": 0.5,
+    "s2_4": 0.75,
+    "s2_5": 0.4
+  },
+  "candidates": [
+    {
+      "name": "s2_1",
+      "label": "trio",
+      "target_cluster": "chunk:edge_empty",
+      "lesson": "When chunking items into batches, keep the final partial batch and reject empty input and a nonpositive size. For a moving average, reject a nonpositive window and a window longer than the input, including empty input. When deduplicating, keep the first occurrence of each item in encounter order, accept lists as items, and apply reverse only to that ordered output.",
+      "val_v0": "20/40",
+      "val_pass": 28,
+      "val_rate": 0.7,
+      "b": 13,
+      "c": 5,
+      "c_protected": 1,
+      "token_increase_pct": 20.41,
+      "gate": "REJECT",
+      "gate_reasons": [
+        "Số bài bị làm hỏng c = 5 vượt max_broken = 2",
+        "Số bài protected bị làm hỏng = 1 vượt max_protected_broken = 0",
+        "Token mỗi tác vụ tăng 20.41 % vượt max_token_increase_pct = 20 %"
+      ],
+      "val_b_pass": 15,
+      "val_b_rate": 0.75
+    },
+    {
+      "name": "s2_2",
+      "label": "chunk_only",
+      "target_cluster": "chunk:edge_empty",
+      "lesson": "When chunking items into batches, keep the final partial batch and reject empty input and a nonpositive size.",
+      "val_v0": "20/40",
+      "val_pass": 28,
+      "val_rate": 0.7,
+      "b": 10,
+      "c": 2,
+      "c_protected": 1,
+      "token_increase_pct": 6.31,
+      "gate": "REJECT",
+      "gate_reasons": [
+        "Số bài protected bị làm hỏng = 1 vượt max_protected_broken = 0"
+      ],
+      "val_b_pass": 11,
+      "val_b_rate": 0.55
+    },
+    {
+      "name": "s2_3",
+      "label": "dedupe_only",
+      "target_cluster": "dedupe:edge_order",
+      "lesson": "When deduplicating, keep the first occurrence of each item in encounter order, accept lists as items, and apply reverse only to that ordered output.",
+      "val_v0": "20/40",
+      "val_pass": 26,
+      "val_rate": 0.65,
+      "b": 10,
+      "c": 4,
+      "c_protected": 1,
+      "token_increase_pct": 8.38,
+      "gate": "REJECT",
+      "gate_reasons": [
+        "Số bài bị làm hỏng c = 4 vượt max_broken = 2",
+        "Số bài protected bị làm hỏng = 1 vượt max_protected_broken = 0"
+      ],
+      "val_b_pass": 10,
+      "val_b_rate": 0.5
+    },
+    {
+      "name": "s2_4",
+      "label": "scoped_pair",
+      "target_cluster": "chunk:edge_empty",
+      "lesson": "Only when the function splits items into batches: keep the final partial batch and reject empty input and a nonpositive size. Only when the function deduplicates items: keep the first occurrence of each item in encounter order, accept lists as items, and apply reverse only to that ordered output.",
+      "val_v0": "20/40",
+      "val_pass": 31,
+      "val_rate": 0.775,
+      "b": 14,
+      "c": 3,
+      "c_protected": 2,
+      "token_increase_pct": 16.43,
+      "gate": "REJECT",
+      "gate_reasons": [
+        "Số bài bị làm hỏng c = 3 vượt max_broken = 2",
+        "Số bài protected bị làm hỏng = 2 vượt max_protected_broken = 0"
+      ],
+      "val_b_pass": 15,
+      "val_b_rate": 0.75
+    },
+    {
+      "name": "s2_5",
+      "label": "moving_average_only",
+      "target_cluster": "moving_average:edge_window",
+      "lesson": "For a moving average, reject a nonpositive window and a window longer than the input, including empty input.",
+      "val_v0": "20/40",
+      "val_pass": 19,
+      "val_rate": 0.475,
+      "b": 4,
+      "c": 5,
+      "c_protected": 3,
+      "token_increase_pct": 5.92,
+      "gate": "REJECT",
+      "gate_reasons": [
+        "Tăng ròng b − c = -1 nhỏ hơn min_net_gain = 4",
+        "Số bài bị làm hỏng c = 5 vượt max_broken = 2",
+        "Số bài protected bị làm hỏng = 3 vượt max_protected_broken = 0"
+      ],
+      "val_b_pass": 8,
+      "val_b_rate": 0.4
+    }
+  ],
+  "simulation": {
+    "true_rate": 0.6,
+    "mean_best": 0.69013,
+    "trials": 5000
+  }
+}
