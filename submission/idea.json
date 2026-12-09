@@ -1,8 +1,12 @@
 {
-  "target_cluster": "_(điền)_",
-  "hypothesis": "_(điền)_",
-  "lesson": "_(điền)_",
-  "evidence_task_ids": [],
-  "predicted_delta_pp": null,
-  "predicted_token_change_pct": null
+  "target_cluster": "chunk:edge_empty",
+  "hypothesis": "v0 sửa cho qua ca được báo trong test_visible nhưng bỏ qua các yêu cầu biên ghi rõ trong issue.md. Ba cụm dev cùng kiểu lỗi: chunk không từ chối đầu vào rỗng hoặc size không dương (edge_empty), moving_average không từ chối window không dương hoặc dài hơn đầu vào (edge_window), dedupe không giữ thứ tự xuất hiện đầu tiên (edge_order). Thêm vào prompt đúng các yêu cầu biên này theo từng họ tác vụ sẽ sửa được cụm chunk:edge_empty và hai cụm cùng kiểu mà không đổi hành vi của các họ khác.",
+  "lesson": "When chunking items into batches, keep the final partial batch and reject empty input and a nonpositive size. For a moving average, reject a nonpositive window and a window longer than the input, including empty input. When deduplicating, keep the first occurrence of each item in encounter order, accept lists as items, and apply reverse only to that ordered output.",
+  "evidence_task_ids": [
+    "dev-chunk-50ce085b3a",
+    "dev-chunk-5a0b7d48d0",
+    "dev-chunk-f227677edf"
+  ],
+  "predicted_delta_pp": 15,
+  "predicted_token_change_pct": 6
 }

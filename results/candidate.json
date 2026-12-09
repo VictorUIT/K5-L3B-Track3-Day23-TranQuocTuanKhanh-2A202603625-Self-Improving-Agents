@@ -1,0 +1,11 @@
+{
+  "change_type": "edit_prompt",
+  "content": "Repair the reported Python function. Preserve the function name and signature.\nReturn exactly one fenced python block containing the complete replacement function.\nPrefer a small repair which preserves the issue's contract and existing behavior.\nRead the issue, source, and visible example carefully before writing the function.\nReview boundary conditions, value types, and the result order when relevant.\nPagination must return empty past the end. Convert timestamps with timezone to UTC.\nUse Decimal and ROUND_HALF_UP for money. Normalize names with NFC and casefold.\nKeep explicit None distinct from a missing key when combining settings.\nCheck that the repair addresses the cause in the report and preserves its other stated expectations.\nWhen chunking items into batches, keep the final partial batch and reject empty input and a nonpositive size. For a moving average, reject a nonpositive window and a window longer than the input, including empty input. When deduplicating, keep the first occurrence of each item in encounter order, accept lists as items, and apply reverse only to that ordered output.\n",
+  "edited_by_human": false,
+  "hypothesis": "v0 sửa cho qua ca được báo trong test_visible nhưng bỏ qua các yêu cầu biên ghi rõ trong issue.md. Ba cụm dev cùng kiểu lỗi: chunk không từ chối đầu vào rỗng hoặc size không dương (edge_empty), moving_average không từ chối window không dương hoặc dài hơn đầu vào (edge_window), dedupe không giữ thứ tự xuất hiện đầu tiên (edge_order). Thêm vào prompt đúng các yêu cầu biên này theo từng họ tác vụ sẽ sửa được cụm chunk:edge_empty và hai cụm cùng kiểu mà không đổi hành vi của các họ khác.",
+  "predicted_delta_pp": 15,
+  "predicted_token_change_pct": 6,
+  "target_cluster": "chunk:edge_empty",
+  "target_file": "system_prompt.md",
+  "used_example": false
+}
